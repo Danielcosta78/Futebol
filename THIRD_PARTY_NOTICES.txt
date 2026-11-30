@@ -22,3 +22,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+Club crests, national flags and squad data
+Club crests are cached from ESPN's team logo service (with Indian Super League and All India Football
+Federation overrides); national flags are from Flagpedia (https://flagpedia.net). Squad lists come from an
+ESPN roster snapshot (November 27, 2026). Club names and marks belong to their owners and are used only to
+identify teams. NOVA Football 26 is not endorsed by or affiliated with any club, league or federation.
+
+Player name voice
+Player name calls were generated with Qwen3-TTS (Apache License 2.0, https://github.com/QwenLM/Qwen3-TTS).
+On computers, names without a recorded call are spoken by Kokoro-82M (Apache License 2.0,
+https://huggingface.co/hexgrad/Kokoro-82M) through kokoro-js (Apache License 2.0), Transformers.js
+(Apache License 2.0) and ONNX Runtime Web (MIT License, Copyright (c) Microsoft Corporation).

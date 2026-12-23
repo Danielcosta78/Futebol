@@ -3,6 +3,14 @@ import pathlib
 def rep(s,a,b):
     assert s.count(a)==1,(a,s.count(a))
     return s.replace(a,b)
+
+# Mostra o botao de procurar adversario: esconde so o perfil e o ranking
+def fix():
+    p=pathlib.Path('assets/index-DH7GbyY6.js'); s=p.read_text(encoding='utf-8')
+    s=s.replace('querySelectorAll(".online-lobby,[data-weekly-status],[data-ranked-club]")','querySelectorAll(\'.lobby-profile,[data-lobby="board"],[data-weekly-status],[data-ranked-club]\')')
+    p.write_text(s,encoding='utf-8')
+    h=pathlib.Path('index.html'); h.write_text(h.read_text(encoding='utf-8').replace('?v=peerjs1','?v=peerjs2'),encoding='utf-8')
+
 PM=r'''const NOVA_SLOT="nova26-dc78-futebol-mm1-",NOVA_SLOTS=8;
 class NovaPeerQueue{
 constructor(t){this.notify=t,this.url="peerjs",this.mode=window.Peer?"idle":"offline",this.run=0}
@@ -53,7 +61,7 @@ dispose(){this.stop(!0)}
 }
 '''
 p=pathlib.Path('assets/index-DH7GbyY6.js'); s=p.read_text(encoding='utf-8')
-if 'NovaPeerQueue' in s: raise SystemExit(0)
+if 'NovaPeerQueue' in s: fix(); raise SystemExit(0)
 s=rep(s,'function GE(a,{notify:t,canStart:e}){',PM+'function GE(a,{notify:t,canStart:e}){')
 s=rep(s,'ni=new Vg(t,l0)','ni=new NovaPeerQueue(l0)')
 a=s.index('!t&&location.hostname.endsWith(".github.io")&&fetch(new URL("online-host.json"')
@@ -72,3 +80,4 @@ p.write_text(s,encoding='utf-8')
 h=pathlib.Path('index.html'); t=h.read_text(encoding='utf-8')
 t=rep(t,'<script type="module" crossorigin src="./assets/index-DH7GbyY6.js">','<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>\n    <script type="module" crossorigin src="./assets/index-DH7GbyY6.js?v=peerjs1">')
 h.write_text(t,encoding='utf-8')
+fix()

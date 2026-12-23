@@ -4338,7 +4338,7 @@ uniform float uTime; uniform float uExcite;`).replace("#include <begin_vertex>",
           <div class="menu-layout">
             <section class="hero-copy">
               <p class="eyebrow">THE NEXT PLAY IS YOURS</p>
-              <h1><span>NOVA</span><strong>FOOTBALL</strong><em>26</em></h1>
+              <h1><span>NOVA</span><strong>FOOTBALL</strong></h1>
               <p class="hero-lead">Floodlit football, instant control. Read the space, break the line, and own every impossible moment.</p>
               <div class="hero-tags" aria-label="Game features">
                 <span>REAL-TIME 3D</span><span>SMART OPPONENTS</span><span>DYNAMIC BROADCAST</span>

@@ -1,0 +1,18 @@
+name: apply-peerjs
+on:
+  push:
+    branches: [peerjs]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/apply_peerjs.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets/index-DH7GbyY6.js
+          git diff --cached --quiet || git commit -m "Emparelhamento via PeerJS"
+          git push

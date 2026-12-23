@@ -15,6 +15,36 @@ def fix():
     t=h.read_text(encoding='utf-8')
     if 'play-fix' not in t:
         h.write_text(t.replace('</head>','  <style id="play-fix">@media (max-width:900px){.match-card{max-height:none!important;overflow:visible!important}}</style>\n  </head>'),encoding='utf-8')
+# Icones sem o 26: redesenha a partir do original (nomes novos por causa da cache)
+def icons():
+    import subprocess,sys
+    if pathlib.Path('icons/nova-512.png').exists():
+        try:
+            from PIL import Image,ImageDraw
+        except ImportError:
+            subprocess.run([sys.executable,'-m','pip','install','--break-system-packages','pillow'],check=True)
+            from PIL import Image,ImageDraw
+        src=Image.open('icons/nova-512.png').convert('RGB')
+        bg,shade,border,teal=(src.getpixel(p) for p in ((5,5),(5,500),(27,250),(250,404)))
+        y0,y1=(next(y for y in range(230,512) if src.getpixel((x,y))==shade) for x in (5,507))
+        m=(y1-y0)/502; S=4; W=512*S
+        im=Image.new('RGB',(W,W),bg); d=ImageDraw.Draw(im)
+        d.polygon([(0,(y0-5*m)*S),(W,(y0+507*m)*S),(W,W),(0,W)],fill=shade)
+        d.rounded_rectangle([26*S,26*S,487*S,487*S],radius=62*S,outline=border,width=5*S)
+        im=im.resize((512,512),Image.LANCZOS)
+        crop=src.crop((50,135,462,255))
+        mask=crop.getchannel('R').point(lambda r:max(0,min(255,int((r-40)*255/205))))
+        im.paste(Image.new('RGB',crop.size,(245,255,254)),(50,179),mask)
+        ImageDraw.Draw(im).rectangle([150,330,362,336],fill=teal)
+        for n in (512,192,180):
+            (im if n==512 else im.resize((n,n),Image.LANCZOS)).save(f'icons/nova-v2-{n}.png',optimize=True)
+        for n in (512,192,180): pathlib.Path(f'icons/nova-{n}.png').unlink()
+    for f in ('index.html','manifest.webmanifest'):
+        q=pathlib.Path(f); t=q.read_text(encoding='utf-8')
+        for n in (512,192,180): t=t.replace(f'icons/nova-{n}.png',f'icons/nova-v2-{n}.png')
+        q.write_text(t,encoding='utf-8')
+    subprocess.run(['git','add','-A','icons','manifest.webmanifest','index.html'],check=True)
+
 
 PM=r'''const NOVA_SLOT="nova26-dc78-futebol-mm1-",NOVA_SLOTS=8;
 class NovaPeerQueue{
@@ -66,7 +96,7 @@ dispose(){this.stop(!0)}
 }
 '''
 p=pathlib.Path('assets/index-DH7GbyY6.js'); s=p.read_text(encoding='utf-8')
-if 'NovaPeerQueue' in s: fix(); raise SystemExit(0)
+if 'NovaPeerQueue' in s: fix(); icons(); raise SystemExit(0)
 s=rep(s,'function GE(a,{notify:t,canStart:e}){',PM+'function GE(a,{notify:t,canStart:e}){')
 s=rep(s,'ni=new Vg(t,l0)','ni=new NovaPeerQueue(l0)')
 a=s.index('!t&&location.hostname.endsWith(".github.io")&&fetch(new URL("online-host.json"')
@@ -86,3 +116,4 @@ h=pathlib.Path('index.html'); t=h.read_text(encoding='utf-8')
 t=rep(t,'<script type="module" crossorigin src="./assets/index-DH7GbyY6.js">','<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>\n    <script type="module" crossorigin src="./assets/index-DH7GbyY6.js?v=peerjs1">')
 h.write_text(t,encoding='utf-8')
 fix()
+icons()

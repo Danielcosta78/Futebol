@@ -11,6 +11,10 @@ def fix():
     s=s.replace('<strong>FOOTBALL</strong><em>26</em>','<strong>FOOTBALL</strong>')
     p.write_text(s,encoding='utf-8')
     h=pathlib.Path('index.html'); h.write_text(h.read_text(encoding='utf-8').replace('?v=peerjs1','?v=peerjs3').replace('?v=peerjs2','?v=peerjs3'),encoding='utf-8')
+    # Botao PLAY MATCH sempre visivel no telemovel: o cartao deixa de ter scroll proprio
+    t=h.read_text(encoding='utf-8')
+    if 'play-fix' not in t:
+        h.write_text(t.replace('</head>','  <style id="play-fix">@media (max-width:900px){.match-card{max-height:none!important;overflow:visible!important}}</style>\n  </head>'),encoding='utf-8')
 
 PM=r'''const NOVA_SLOT="nova26-dc78-futebol-mm1-",NOVA_SLOTS=8;
 class NovaPeerQueue{

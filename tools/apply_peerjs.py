@@ -8,8 +8,9 @@ def rep(s,a,b):
 def fix():
     p=pathlib.Path('assets/index-DH7GbyY6.js'); s=p.read_text(encoding='utf-8')
     s=s.replace('querySelectorAll(".online-lobby,[data-weekly-status],[data-ranked-club]")','querySelectorAll(\'.lobby-profile,[data-lobby="board"],[data-weekly-status],[data-ranked-club]\')')
+    s=s.replace('<strong>FOOTBALL</strong><em>26</em>','<strong>FOOTBALL</strong>')
     p.write_text(s,encoding='utf-8')
-    h=pathlib.Path('index.html'); h.write_text(h.read_text(encoding='utf-8').replace('?v=peerjs1','?v=peerjs2'),encoding='utf-8')
+    h=pathlib.Path('index.html'); h.write_text(h.read_text(encoding='utf-8').replace('?v=peerjs1','?v=peerjs3').replace('?v=peerjs2','?v=peerjs3'),encoding='utf-8')
 
 PM=r'''const NOVA_SLOT="nova26-dc78-futebol-mm1-",NOVA_SLOTS=8;
 class NovaPeerQueue{
